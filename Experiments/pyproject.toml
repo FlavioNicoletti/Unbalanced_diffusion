@@ -1,0 +1,24 @@
+[project]
+name = "unbalanced-diffusion"
+version = "0.1.0"
+description = "Training diffusion models on imbalanced class data with heterogeneous class variances and centroid positions, and reproducing memorization analysis figures. More details in the paper: https://arxiv.org/abs/2605.06367"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib",
+    "torch",
+    "torchvision",
+    "tqdm",
+    "numpy",
+    "scipy",
+    "natsort>=8.4.0",
+    "pandas>=2.3.3",
+    "ipykernel>=7.3.0",
+]
+
+[project.optional-dependencies]
+# Only needed to load the LSUN dataset (utils/loader.py: load_LSUN)
+lsun = ["lmdb>=1.7.3"]
+
+[[tool.uv.index]]
+url = "https://download.pytorch.org/whl/cu130"
